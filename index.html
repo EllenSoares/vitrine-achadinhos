@@ -368,6 +368,23 @@
         white-space: nowrap;
       }
     </style>
+      <!-- Meta Pixel Code -->
+    <script>
+      !function(f,b,e,v,n,t,s)
+      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)}(window, document,'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', '2955853411459697');
+      fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+      src="https://www.facebook.com/tr?id=2955853411459697&ev=PageView&noscript=1"
+    /></noscript>
+    <!-- End Meta Pixel Code -->
   </head>
   <body>
     <main class="wrap">
@@ -946,6 +963,28 @@
       window.addEventListener("popstate", sincronizarComHash);
       window.addEventListener("hashchange", sincronizarComHash);
       sincronizarComHash();
+    </script>
+      <script>
+      // Meta Pixel: eventos de clique (delegação, sem alterar o JS da página)
+      document.addEventListener("click", function (event) {
+        if (typeof fbq !== "function") return;
+        var link = event.target && event.target.closest ? event.target.closest("a") : null;
+        if (!link) return;
+        var href = link.getAttribute("href") || "";
+        if (link.classList.contains("btn-grupo") || href.indexOf("chat.whatsapp.com") !== -1) {
+          fbq("track", "Lead");
+          return;
+        }
+        if (link.classList.contains("produto") || href.indexOf("shopee") !== -1) {
+          var nomeEl = link.querySelector(".p-nome");
+          var imgEl = link.querySelector("img");
+          var nome = (nomeEl && nomeEl.textContent.trim()) ||
+                     link.getAttribute("aria-label") ||
+                     (imgEl && imgEl.getAttribute("alt")) ||
+                     "Produto da vitrine";
+          fbq("track", "ViewContent", { content_name: nome });
+        }
+      });
     </script>
   </body>
 </html>
